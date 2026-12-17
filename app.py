@@ -634,19 +634,14 @@ MODEL_INFO = {
     "gemini-3.5-flash-lite": "💨 Flash Lite — Ultra-fast & budget-friendly",
 }
 
-env_api_key = os.getenv("GEMINI_API_KEY", "").strip()
 with st.sidebar:
     st.header("🎛️ Controls & Settings")
-    if env_api_key and env_api_key != "your_gemini_api_key_here":
-        st.success("🔑 Server API Key configured")
-        api_key = env_api_key
-    else:
-        api_key = st.text_input(
-            "🔑 Gemini API Key",
-            type="password",
-            key="user_gemini_api_key",
-            help="Get a free key at aistudio.google.com. Stored only in your browser session.",
-        )
+    api_key = st.text_input(
+        "🔑 Gemini API Key",
+        type="password",
+        key="user_gemini_api_key",
+        help="Get a free key at aistudio.google.com. Stored only in your browser session.",
+    )
 
     st.divider()
     st.subheader("🤖 AI Brain")
