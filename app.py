@@ -638,11 +638,15 @@ env_api_key = os.getenv("GEMINI_API_KEY", "").strip()
 with st.sidebar:
     st.header("🎛️ Controls & Settings")
     if env_api_key and env_api_key != "your_gemini_api_key_here":
-        masked = f"{env_api_key[:4]}...{env_api_key[-4:]}" if len(env_api_key) > 8 else "****"
-        st.success(f"🔑 API Key active ({masked})")
+        st.success("🔑 Server API Key configured")
         api_key = env_api_key
     else:
-        api_key = st.text_input("🔑 Gemini API Key", type="password", help="Get a free key at aistudio.google.com. Never saved.")
+        api_key = st.text_input(
+            "🔑 Gemini API Key",
+            type="password",
+            key="user_gemini_api_key",
+            help="Get a free key at aistudio.google.com. Stored only in your browser session.",
+        )
 
     st.divider()
     st.subheader("🤖 AI Brain")
@@ -708,7 +712,7 @@ if st.button("🚀 Start Autonomous Research", type="primary", use_container_wid
         st.warning("Please enter a research instruction.")
         st.stop()
 
-    os.environ["GEMINI_API_KEY"] = api_key
+    # Keep api_key strictly scoped to this user's session; never write to os.environ
     log_handler = UILogHandler(max_records=150)
     logger = setup_logger(log_dir=BASE_DIR / "logs", level="INFO", ui_handler=log_handler)
 
